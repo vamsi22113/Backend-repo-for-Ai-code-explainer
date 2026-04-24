@@ -1,0 +1,24 @@
+
+const mongoose = require("mongoose");
+
+// create schema (structure of user)
+const userSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true // no duplicate emails
+  },
+  password: {
+    type: String,
+    required: true
+  },
+  refreshToken:{type: String}
+
+});
+
+// create model
+module.exports = mongoose.model("User", userSchema);
